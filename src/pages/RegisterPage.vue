@@ -22,7 +22,11 @@
 <script setup>
 import { ref } from 'vue';
 import { useRouter } from 'vue-router';
+<<<<<<< HEAD
 import { register } from '../services/auth.js';
+=======
+import { register } from '../services/auth';
+>>>>>>> 8f2e65bf1b0a10107c3b9ce9df24666614387d6a
 const router = useRouter();
 const ime = ref('');
 const prezime = ref('');

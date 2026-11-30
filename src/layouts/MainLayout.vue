@@ -39,7 +39,11 @@
 <script setup>
 import { ref } from 'vue';
 import { useRouter } from 'vue-router';
+<<<<<<< HEAD
 import { currentUser, logout } from '../services/auth.js';
+=======
+import { currentUser, logout } from '../services/auth.js'; //ovo je promjena Šimac
+>>>>>>> 8f2e65bf1b0a10107c3b9ce9df24666614387d6a
 const router = useRouter();
 const drawer = ref(false);
 const privateMenu = [
