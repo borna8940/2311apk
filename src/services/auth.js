@@ -26,13 +26,14 @@ function saveSession(user) {
     id: user.id,
     ime: user.ime,
     prezime: user.prezime,
-    email: user.email
+    email: user.email,
+    grad: user.grad
   };
   localStorage.setItem(SESSION_KEY, JSON.stringify(safeUser));
   currentUser.value = safeUser;
 }
  
-export function register(ime, prezime, email, lozinka) {
+export function register(ime, prezime, email, lozinka, grad) {
   const users = readUsers();
   const cleanEmail = email.trim().toLowerCase();
   if (users.some(u => u.email === cleanEmail)) {
@@ -43,7 +44,8 @@ export function register(ime, prezime, email, lozinka) {
     ime: ime.trim(),
     prezime: prezime.trim(),
     email: cleanEmail,
-    lozinka: lozinka
+    lozinka: lozinka,
+    grad: grad
   };
   users.push(user);
   localStorage.setItem(USERS_KEY, JSON.stringify(users));
@@ -59,7 +61,7 @@ export function login(email, lozinka) {
   saveSession(user);
 }
  
-export function updateProfile(ime, prezime, email) {
+export function updateProfile(ime, prezime, email, grad) {
   if (!currentUser.value) throw new Error('Niste prijavljeni.');
   const users = readUsers();
   const cleanEmail = email.trim().toLowerCase();
@@ -71,6 +73,7 @@ export function updateProfile(ime, prezime, email) {
   users[index].ime = ime.trim();
   users[index].prezime = prezime.trim();
   users[index].email = cleanEmail;
+  users[index].grad = grad.trim();
   localStorage.setItem(USERS_KEY, JSON.stringify(users));
   saveSession(users[index]);
 }

@@ -16,11 +16,7 @@
 <script setup>
 import { ref } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
-<<<<<<< HEAD
-import { login } from '../services/auth.js';
-=======
 import { login } from '../services/auth';
->>>>>>> 8f2e65bf1b0a10107c3b9ce9df24666614387d6a
 const route = useRoute();
 const router = useRouter();
 const email = ref('');

@@ -39,15 +39,11 @@
 <script setup>
 import { ref } from 'vue';
 import { useRouter } from 'vue-router';
-<<<<<<< HEAD
-import { currentUser, logout } from '../services/auth.js';
-=======
 import { currentUser, logout } from '../services/auth.js'; //ovo je promjena Šimac
->>>>>>> 8f2e65bf1b0a10107c3b9ce9df24666614387d6a
 const router = useRouter();
 const drawer = ref(false);
 const privateMenu = [
-  { label: 'Moja opažanja', to: '/opazanja' },
+  { label: 'Pregled opažanja', to: '/opazanja' },
   { label: 'Novo opažanje', to: '/novo-opazanje' },
   { label: 'Detalji opažanja', to: '/opazanje/1' },
   { label: 'Senzori', to: '/senzori' },

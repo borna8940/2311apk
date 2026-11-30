@@ -9,9 +9,11 @@
       <q-input v-model="email" label="E-adresa" type="email" outlined
         :rules="[v => /.+@.+\..+/.test(v) || 'Unesite valjanu e-adresu']" />
       <q-input v-model="lozinka" label="Lozinka" type="password" outlined
-        :rules="[v => v.length >= 6 || 'Najmanje 6 znakova']" />
+        :rules="[v => v.length >= 8 || 'Najmanje 8 znakova']" />
       <q-input v-model="potvrda" label="Ponovite lozinku" type="password" outlined
         :rules="[v => v === lozinka || 'Lozinke se ne podudaraju']" />
+        <q-input v-model="grad" label="Grad" outlined
+        :rules="[v => !!v.trim() || 'Unesite grad']" />
       <q-banner v-if="greska" class="bg-grey-3 text-dark">{{ greska }}</q-banner>
       <q-btn type="submit" label="Registriraj se" color="dark" />
     </q-form>
@@ -22,23 +24,20 @@
 <script setup>
 import { ref } from 'vue';
 import { useRouter } from 'vue-router';
-<<<<<<< HEAD
-import { register } from '../services/auth.js';
-=======
 import { register } from '../services/auth';
->>>>>>> 8f2e65bf1b0a10107c3b9ce9df24666614387d6a
 const router = useRouter();
 const ime = ref('');
 const prezime = ref('');
 const email = ref('');
 const lozinka = ref('');
+const grad = ref('');
 const potvrda = ref('');
 const greska = ref('');
  
 function registriraj() {
   greska.value = '';
   try {
-    register(ime.value, prezime.value, email.value, lozinka.value);
+    register(ime.value, prezime.value, email.value, lozinka.value, grad.value);
     router.push('/profil');
   } catch (e) {
     greska.value = e.message;
