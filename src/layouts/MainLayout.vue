@@ -39,7 +39,7 @@
 <script setup>
 import { ref } from 'vue';
 import { useRouter } from 'vue-router';
-import { currentUser, logout } from 'src/services/auth';
+import { currentUser, logout } from '../services/auth.js';
 const router = useRouter();
 const drawer = ref(false);
 const privateMenu = [
